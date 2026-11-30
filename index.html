@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Kézi Autóverseny</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- FŐMENÜ / GARÁZS -->
+  <div id="menuScreen">
+    <div class="top-bar">
+      <h1 class="title">GARÁZS (5 PERC)</h1>
+      <div class="top-right-group">
+        <button id="qrOpenBtn" aria-label="QR kód">📱 QR</button>
+        <div class="star-badge">⭐ <span id="menuStars">0</span></div>
+      </div>
+    </div>
+
+    <div id="previewContainer">
+      <canvas id="previewCanvas" width="104" height="132"></canvas>
+    </div>
+
+    <div class="color-grid" id="colorGrid"></div>
+    <div class="decal-grid" id="decalGrid"></div>
+    <div class="upgrade-grid" id="upgradeGrid"></div>
+
+    <button id="startBtn">START</button>
+  </div>
+
+  <!-- QR-KÓD ABLAK -->
+  <div id="qrModal">
+    <div class="qr-card">
+      <h2>Olvasd be telefonnal!</h2>
+      <img id="qrImage" alt="Játék QR kód" />
+      <div class="qr-url" id="qrUrlText"></div>
+      <button id="qrCloseBtn">BEZÁRÁS</button>
+    </div>
+  </div>
+
+  <!-- JÁTÉK HUD -->
+  <div id="hud">
+    <button id="backBtn" aria-label="Vissza">⬅️</button>
+
+    <div class="hud-center-info">
+      <div id="heartsDisplay">❤️❤️❤️</div>
+      <div id="gameStarCounter">⭐ <span id="hudStars">0</span></div>
+    </div>
+
+    <div id="activeTimersBar"></div>
+
+    <div class="right-controls">
+      <button id="sirenToggleBtn" class="hud-circle-btn" aria-label="Sziréna">🚨</button>
+      <button id="hornBtn" class="hud-circle-btn" aria-label="Duda">📯</button>
+    </div>
+
+    <!-- Kézi irányító gombok alul -->
+    <div class="steering-controls">
+      <button id="leftBtn" class="steer-btn" aria-label="Balra">⬅️</button>
+      <button id="rightBtn" class="steer-btn" aria-label="Jobbra">➡️</button>
+    </div>
+
+    <button id="gasPedalBtn" aria-label="Gázpedál">
+      <span class="pedal-icon">🦶</span>
+      <span class="pedal-text">GÁZ</span>
+    </button>
+  </div>
+
+  <!-- JÁTÉKTÉR -->
+  <canvas id="gameCanvas"></canvas>
+
+  <script src="cars.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
